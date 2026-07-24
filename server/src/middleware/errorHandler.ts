@@ -36,39 +36,41 @@ export function errorHandler(err: unknown, req: Request, res: Response, _next: N
   });
 
   // Generic internal server error
-  let errorObj: Error;
-  if (err instanceof Error) {
-    errorObj = err;
-  } else if (err && typeof err === "object") {
-    const msg = (err as any).message || (err as any).error?.message || JSON.stringify(err);
-    errorObj = new Error(msg);
-    errorObj.name = (err as any).name || "UnknownObjectError";
-    if ((err as any).stack) {
-      errorObj.stack = (err as any).stack;
-    }
-    Object.assign(errorObj, err);
-  } else {
-    errorObj = new Error(String(err));
-  }
-  const isPrismaError = !!(err && typeof err === "object" && ("code" in err || "meta" in err));
+  const logPayload: Record<string, any> = {
+    requestId: reqId,
+    url: req.originalUrl,
+    method: req.method
+  };
 
-  logger.error(
-    {
-      message: errorObj.message,
-      name: errorObj.name,
-      stack: errorObj.stack,
-      requestId: reqId,
-      url: req.originalUrl,
-      method: req.method,
-      ...(isPrismaError
-        ? {
-            prismaCode: (err as any).code,
-            prismaMeta: (err as any).meta
-          }
-        : {})
-    },
-    "Unexpected internal server error occurred"
-  );
+  if (err instanceof Error) {
+    logPayload.message = err.message;
+    logPayload.name = err.name;
+    logPayload.stack = err.stack;
+    logPayload.constructorName = err.constructor?.name;
+    if ((err as any).cause) {
+      logPayload.cause = (err as any).cause;
+    }
+  } else if (err && typeof err === "object") {
+    logPayload.message = (err as any).message || (err as any).error?.message || "Plain object error";
+    logPayload.name = (err as any).name || (err as any).code || "UnknownObjectError";
+    logPayload.stack = (err as any).stack;
+    logPayload.constructorName = err.constructor?.name;
+    logPayload.rawErrorJson = JSON.stringify(err);
+    Object.assign(logPayload, err);
+  } else {
+    logPayload.message = String(err);
+    logPayload.name = "PrimitiveError";
+  }
+
+  // Extract Prisma & Cloudinary metadata if present
+  if (err && typeof err === "object") {
+    if ("code" in err) logPayload.prismaCode = (err as any).code;
+    if ("meta" in err) logPayload.prismaMeta = (err as any).meta;
+    if ("clientVersion" in err) logPayload.prismaClientVersion = (err as any).clientVersion;
+    if ("http_code" in err) logPayload.cloudinaryHttpCode = (err as any).http_code;
+  }
+
+  logger.error(logPayload, "Unexpected internal server error occurred");
 
   return res.status(500).json({
     success: false,
