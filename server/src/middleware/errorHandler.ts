@@ -36,7 +36,20 @@ export function errorHandler(err: unknown, req: Request, res: Response, _next: N
   });
 
   // Generic internal server error
-  const errorObj = err instanceof Error ? err : new Error(String(err));
+  let errorObj: Error;
+  if (err instanceof Error) {
+    errorObj = err;
+  } else if (err && typeof err === "object") {
+    const msg = (err as any).message || (err as any).error?.message || JSON.stringify(err);
+    errorObj = new Error(msg);
+    errorObj.name = (err as any).name || "UnknownObjectError";
+    if ((err as any).stack) {
+      errorObj.stack = (err as any).stack;
+    }
+    Object.assign(errorObj, err);
+  } else {
+    errorObj = new Error(String(err));
+  }
   const isPrismaError = !!(err && typeof err === "object" && ("code" in err || "meta" in err));
 
   logger.error(
