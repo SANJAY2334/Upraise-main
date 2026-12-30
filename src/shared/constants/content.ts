@@ -33,11 +33,12 @@ export type CaseStudy = {
 };
 
 export const navItems = [
-  { label: "Home", href: "#home" },
-  { label: "Work", href: "#work" },
-  { label: "Founder", href: "#founder" },
-  { label: "Insights", href: "#insights" },
-  { label: "Contact", href: "#contact" }
+  { label: "Home", href: "/" },
+  { label: "Services", href: "/services" },
+  { label: "Work", href: "/work" },
+  { label: "Founder", href: "/founder" },
+  { label: "Insights", href: "/insights" },
+  { label: "Contact", href: "/contact" }
 ];
 
 export const metrics = [

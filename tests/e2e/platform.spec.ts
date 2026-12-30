@@ -34,12 +34,12 @@ test.describe("Landing Page", () => {
 // ─── Contact Form ─────────────────────────────────────────────────────────────
 test.describe("Contact Form", () => {
   test("should render the contact page", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/contact");
     await expect(page.locator("form").first()).toBeVisible();
   });
 
   test("should display validation errors on empty submission", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/contact");
     // Try to submit without filling required fields
     const submitBtn = page.getByRole("button", { name: /submit|send/i }).first();
     if (await submitBtn.isVisible()) {
@@ -95,8 +95,8 @@ test.describe("Health Endpoints", () => {
 
   test("GET /readyz should return 200 when database is available", async ({ request }) => {
     const res = await request.get(`${API_URL}/readyz`);
-    // May be 200 (DB up) or 500 (DB not connected in test env) — just verify it responds
-    expect([200, 500]).toContain(res.status());
+    // May be 200 (DB up) or 503 (DB not connected in test env) — just verify it responds
+    expect([200, 503]).toContain(res.status());
   });
 });
 

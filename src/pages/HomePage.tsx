@@ -1,75 +1,35 @@
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { ArrowRight } from "lucide-react";
 import { useEffect } from "react";
-import { InsightsSection } from "../features/blog";
-import { ContactSection } from "../features/contact";
-import { HeroSection, WhoSection, FounderSection, MetricsSection } from "../features/home";
-import { PortfolioSection } from "../features/portfolio";
-import { ServicesSection } from "../features/services";
-import {
-  staticServices,
-  staticTimeline,
-  staticHighlights,
-  metrics,
-  staticClients,
-  staticCaseStudies,
-  staticTestimonials,
-  staticInsights
-} from "../shared/constants";
-import { fetchPublicContent, submitContact } from "../shared/services";
-import type { ApiService, ApiCaseStudy, ApiTestimonial, ApiBlog } from "../shared/services";
+import { Link } from "react-router-dom";
+import { HeroSection, WhoSection, MetricsSection } from "../features/home";
+import { Card } from "../shared/components";
+import { metrics } from "../shared/constants";
 import { applySeo } from "../shared/utils";
 
+const exploreCards = [
+  {
+    title: "Services",
+    description: "Executive advisory, event media, campaign strategy, and brand authority systems.",
+    to: "/services"
+  },
+  {
+    title: "Selected Work",
+    description: "Case studies, client partners, and measurable outcomes across flagship mandates.",
+    to: "/work"
+  },
+  {
+    title: "Founder",
+    description: "Leadership profile, career timeline, and strategic philosophy behind UPRISE.",
+    to: "/founder"
+  },
+  {
+    title: "Insights",
+    description: "Perspectives on brand positioning, launch execution, and executive visibility.",
+    to: "/insights"
+  }
+];
+
 export default function HomePage() {
-  const mutation = useMutation({ mutationFn: submitContact });
-
-  // Fetch live content; fall back to static data while loading or on error
-  const { data: content, isLoading: contentLoading } = useQuery({
-    queryKey: ["public-content"],
-    queryFn: fetchPublicContent,
-    staleTime: 1000 * 60 * 5, // 5 min
-    retry: 1
-  });
-
-  // Merge: prefer API data, fall back to static
-  const services: {
-    title: string;
-    slug: string;
-    summary?: string;
-    description?: string;
-    deliverables: string[];
-    benefits: string[];
-    icon?: React.ElementType;
-    story?: string;
-    relatedCase?: string;
-    successStories?: string[];
-  }[] = content?.services?.length
-    ? content.services.map((s: ApiService) => ({ ...s, summary: s.description }))
-    : staticServices;
-
-  const caseStudiesData: Partial<ApiCaseStudy>[] = content?.caseStudies?.length
-    ? content.caseStudies
-    : staticCaseStudies.map((cs) => ({
-        title: cs.title,
-        category: cs.category,
-        clientName: cs.client,
-        results: cs.metrics
-      }));
-
-  const testimonialData: Partial<ApiTestimonial>[] = content?.testimonials?.length
-    ? content.testimonials
-    : staticTestimonials;
-
-  const insightsData: Partial<ApiBlog>[] = content?.blogs?.length
-    ? content.blogs
-    : staticInsights.map((i) => ({ title: i.title, excerpt: i.excerpt, readTime: i.readTime }));
-
-  const clientNames: string[] = content?.clients?.length ? content.clients.map((c) => c.name) : staticClients;
-
-  const founderTimeline = content?.founder?.timeline?.length ? content.founder.timeline : staticTimeline;
-  const founderHighlights = content?.founder?.highlights?.length
-    ? content.founder.highlights.map((h) => `${h.value} ${h.label}`)
-    : staticHighlights;
-
   useEffect(() => {
     applySeo({});
   }, []);
@@ -78,22 +38,42 @@ export default function HomePage() {
     <main id="main-content">
       <HeroSection />
       <WhoSection />
-      <FounderSection
-        content={content}
-        contentLoading={contentLoading}
-        founderTimeline={founderTimeline}
-        founderHighlights={founderHighlights}
-      />
       <MetricsSection metrics={metrics} />
-      <ServicesSection services={services} contentLoading={contentLoading} />
-      <PortfolioSection
-        clientNames={clientNames}
-        caseStudiesData={caseStudiesData}
-        testimonialData={testimonialData}
-        contentLoading={contentLoading}
-      />
-      <InsightsSection insightsData={insightsData} contentLoading={contentLoading} />
-      <ContactSection services={services} mutation={mutation} />
+
+      <section className="border-t border-border bg-obsidian py-24">
+        <div className="container-shell">
+          <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+            <div>
+              <p className="text-sm font-bold uppercase tracking-[0.22em] text-gold">Explore UPRISE</p>
+              <h2 className="mt-4 font-display text-4xl font-semibold text-ink sm:text-5xl">
+                Built for depth, organized by discipline.
+              </h2>
+            </div>
+            <Link
+              to="/contact"
+              className="focus-ring inline-flex items-center gap-2 text-sm font-semibold text-gold transition hover:text-gold-bright"
+            >
+              Begin a Mandate <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+            {exploreCards.map((item) => (
+              <Link key={item.to} to={item.to} className="focus-ring group block rounded-sm">
+                <Card className="flex h-full flex-col justify-between transition duration-200 group-hover:border-gold/50 group-hover:bg-surface-hover">
+                  <div>
+                    <h3 className="font-display text-2xl font-semibold text-ink">{item.title}</h3>
+                    <p className="mt-3 text-sm leading-6 text-muted">{item.description}</p>
+                  </div>
+                  <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-gold transition group-hover:gap-3">
+                    Explore <ArrowRight size={16} aria-hidden="true" />
+                  </span>
+                </Card>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
     </main>
   );
 }

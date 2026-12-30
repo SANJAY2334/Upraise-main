@@ -149,7 +149,7 @@ app.get("/robots.txt", (_req, res) => {
 
 // Public sitemap — /admin intentionally excluded to avoid exposing admin URL
 app.get("/sitemap.xml", (_req, res) => {
-  const urls = ["", "/privacy", "/cookie-policy", "/terms"];
+  const urls = ["", "/services", "/work", "/founder", "/insights", "/contact", "/privacy", "/cookie-policy", "/terms"];
   res.type("application/xml").send(`<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map((url) => `  <url><loc>${config.siteUrl}${url}</loc><changefreq>weekly</changefreq><priority>${url === "" ? "1.0" : "0.7"}</priority></url>`).join("\n")}

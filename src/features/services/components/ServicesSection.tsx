@@ -34,7 +34,7 @@ export default function ServicesSection({ services, contentLoading }: Props) {
   }, [services, activeService]);
 
   return (
-    <section id="services" className="py-24 border-t border-border bg-background">
+    <section id="services" className="py-24 border-t border-border bg-obsidian">
       <div className="container-shell">
         <div className="max-w-3xl">
           <p className="text-sm font-bold uppercase tracking-[0.22em] text-gold">Core Services</p>

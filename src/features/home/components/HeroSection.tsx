@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { ArrowRight, Check, Play } from "lucide-react";
+import { Link } from "react-router-dom";
 import { Button, Card } from "../../../shared/components";
 
 const reveal = {
@@ -10,12 +11,13 @@ const reveal = {
 export default function HeroSection() {
   return (
     <section id="home" className="noise relative min-h-screen overflow-hidden pt-20">
-      <div className="absolute inset-0 -z-10 bg-background">
+      <div className="absolute inset-0 -z-10 bg-obsidian">
         <img
           src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1800&q=84"
           alt="Executive strategy room"
           className="h-full w-full object-cover opacity-20 dark:opacity-28"
-          loading="lazy"
+          loading="eager"
+          fetchPriority="high"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-obsidian via-obsidian/90 to-obsidian/60" />
       </div>
@@ -26,7 +28,7 @@ export default function HeroSection() {
           variants={reveal}
           transition={{ duration: 0.8, ease: "easeOut" }}
         >
-          <div className="inline-flex items-center gap-3 border border-gold/30 bg-background/50 px-4 py-2 text-xs font-bold uppercase tracking-[0.22em] text-gold">
+          <div className="inline-flex items-center gap-3 border border-gold/30 bg-obsidian/50 px-4 py-2 text-xs font-bold uppercase tracking-[0.22em] text-gold">
             Founder-led strategic platform
           </div>
           <h1 className="mt-7 max-w-4xl font-display text-5xl font-bold leading-[1.04] text-ink sm:text-6xl lg:text-7xl">
@@ -37,19 +39,19 @@ export default function HeroSection() {
             experience for brands that need authority, not noise.
           </p>
           <div className="mt-9 flex flex-wrap gap-4">
-            <a href="#contact">
+            <Link to="/contact">
               <Button className="gap-2 px-6 py-3">
                 Begin a Mandate <ArrowRight size={18} aria-hidden="true" />
               </Button>
-            </a>
-            <a href="#work">
+            </Link>
+            <Link to="/work">
               <Button
                 variant="secondary"
                 className="gap-2 px-6 py-3 border border-border text-ink hover:text-gold hover:border-gold/60"
               >
                 View Work <Play size={17} aria-hidden="true" />
               </Button>
-            </a>
+            </Link>
           </div>
         </motion.div>
         <motion.div

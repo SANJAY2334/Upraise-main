@@ -15,7 +15,7 @@ type Props = {
 
 export default function InsightsSection({ insightsData, contentLoading }: Props) {
   return (
-    <section id="insights" className="py-24 border-t border-border bg-background">
+    <section id="insights" className="py-24 border-t border-border bg-obsidian">
       <div className="container-shell">
         <div className="max-w-3xl">
           <p className="text-sm font-bold uppercase tracking-[0.22em] text-gold">Strategic Insights</p>

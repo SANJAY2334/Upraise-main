@@ -25,7 +25,7 @@ export default function FounderSection({ content, contentLoading, founderTimelin
   }, [founderTimeline.length]);
 
   return (
-    <section id="founder" className="py-24 border-t border-border bg-background">
+    <section id="founder" className="py-24 border-t border-border bg-obsidian">
       <div className="container-shell">
         <div className="grid gap-10 lg:grid-cols-[.9fr_1.1fr] lg:items-start">
           <motion.div
