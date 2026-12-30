@@ -51,12 +51,25 @@ export function errorHandler(err: unknown, req: Request, res: Response, _next: N
       logPayload.cause = (err as any).cause;
     }
   } else if (err && typeof err === "object") {
-    logPayload.message = (err as any).message || (err as any).error?.message || "Plain object error";
-    logPayload.name = (err as any).name || (err as any).code || "UnknownObjectError";
-    logPayload.stack = (err as any).stack;
+    const errObj = err as Record<string, unknown>;
+    const nestedError =
+      errObj.error && typeof errObj.error === "object" ? (errObj.error as Record<string, unknown>) : undefined;
+    logPayload.message =
+      typeof errObj.message === "string"
+        ? errObj.message
+        : typeof nestedError?.message === "string"
+          ? nestedError.message
+          : "Plain object error";
+    logPayload.name =
+      typeof errObj.name === "string"
+        ? errObj.name
+        : typeof errObj.code === "string"
+          ? errObj.code
+          : "UnknownObjectError";
+    if (typeof errObj.stack === "string") {
+      logPayload.stack = errObj.stack;
+    }
     logPayload.constructorName = err.constructor?.name;
-    logPayload.rawErrorJson = JSON.stringify(err);
-    Object.assign(logPayload, err);
   } else {
     logPayload.message = String(err);
     logPayload.name = "PrimitiveError";

@@ -130,10 +130,10 @@ app.get("/readyz", async (req, res) => {
     });
   } catch (error) {
     logger.warn({ error, requestId: req.id }, "Database connection failed during readiness check");
-    return res.status(500).json({
+    return res.status(503).json({
       success: false,
       error: {
-        statusCode: 500,
+        statusCode: 503,
         code: "DATABASE_UNAVAILABLE",
         message: "Database server is currently unreachable.",
         details: null

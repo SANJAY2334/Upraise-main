@@ -31,6 +31,7 @@ const envSchema = z.object({
     .default("https://uprise.example.com"),
   JWT_ACCESS_SECRET: z.string().default("dev-access-secret-change-me"),
   JWT_REFRESH_SECRET: z.string().default("dev-refresh-secret-change-me"),
+  CSRF_SECRET: z.string().optional(),
   DATABASE_URL: z.string().optional(),
   CLOUDINARY_CLOUD_NAME: z.string().optional(),
   CLOUDINARY_API_KEY: z.string().optional(),
@@ -44,6 +45,7 @@ const envSchema = z.object({
 const result = envSchema.safeParse(process.env);
 
 if (!result.success) {
+  // Using stderr directly because logger.ts imports config.ts
   console.error("❌ CRITICAL ENVIRONMENT CONFIGURATION ERROR:");
   console.error(JSON.stringify(result.error.format(), null, 2));
   process.exit(1);
@@ -51,23 +53,43 @@ if (!result.success) {
 
 const parsedEnv = result.data;
 
+const MIN_SECRET_LENGTH = 32;
+
 // Production checks
 if (parsedEnv.NODE_ENV === "production") {
   if (!parsedEnv.DATABASE_URL) {
     console.error("❌ CRITICAL SECURITY ERROR: DATABASE_URL must be defined in production mode.");
     process.exit(1);
   }
-  if (parsedEnv.JWT_ACCESS_SECRET === "dev-access-secret-change-me") {
+  if (
+    parsedEnv.JWT_ACCESS_SECRET === "dev-access-secret-change-me" ||
+    parsedEnv.JWT_ACCESS_SECRET.length < MIN_SECRET_LENGTH
+  ) {
     console.error(
-      "❌ CRITICAL SECURITY ERROR: JWT_ACCESS_SECRET must be set to a secure custom value in production mode."
+      `❌ CRITICAL SECURITY ERROR: JWT_ACCESS_SECRET must be a secure value of at least ${MIN_SECRET_LENGTH} characters in production mode.`
     );
     process.exit(1);
   }
-  if (parsedEnv.JWT_REFRESH_SECRET === "dev-refresh-secret-change-me") {
+  if (
+    parsedEnv.JWT_REFRESH_SECRET === "dev-refresh-secret-change-me" ||
+    parsedEnv.JWT_REFRESH_SECRET.length < MIN_SECRET_LENGTH
+  ) {
     console.error(
-      "❌ CRITICAL SECURITY ERROR: JWT_REFRESH_SECRET must be set to a secure custom value in production mode."
+      `❌ CRITICAL SECURITY ERROR: JWT_REFRESH_SECRET must be a secure value of at least ${MIN_SECRET_LENGTH} characters in production mode.`
     );
     process.exit(1);
+  }
+  if (parsedEnv.CSRF_SECRET) {
+    if (parsedEnv.CSRF_SECRET === "dev-csrf-secret-change-me" || parsedEnv.CSRF_SECRET.length < MIN_SECRET_LENGTH) {
+      console.error(
+        `❌ CRITICAL SECURITY ERROR: CSRF_SECRET must be a secure value of at least ${MIN_SECRET_LENGTH} characters in production mode.`
+      );
+      process.exit(1);
+    }
+  } else {
+    console.warn(
+      "⚠️ SECURITY WARNING: CSRF_SECRET is not set; falling back to JWT_ACCESS_SECRET. Set a dedicated CSRF_SECRET in production."
+    );
   }
 }
 
@@ -78,6 +100,7 @@ export const config = {
   siteUrl: parsedEnv.SITE_URL,
   jwtAccessSecret: parsedEnv.JWT_ACCESS_SECRET,
   jwtRefreshSecret: parsedEnv.JWT_REFRESH_SECRET,
+  csrfSecret: parsedEnv.CSRF_SECRET || parsedEnv.JWT_ACCESS_SECRET,
   databaseUrl: parsedEnv.DATABASE_URL,
   cloudinary: {
     cloudName: parsedEnv.CLOUDINARY_CLOUD_NAME,

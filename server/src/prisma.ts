@@ -1,6 +1,7 @@
 import { PrismaClient } from "@prisma/client";
 import bcrypt from "bcryptjs";
 import { config } from "./config.js";
+import { logger } from "./shared/logger.js";
 
 const globalForPrisma = globalThis as unknown as { prisma?: PrismaClient };
 
@@ -14,10 +15,10 @@ if (config.nodeEnv !== "production") {
   globalForPrisma.prisma = realPrisma;
 }
 
-// Generate the demo password hash dynamically on startup
-const DEMO_PASSWORD_HASH = bcrypt.hashSync("password123", 10);
-
 function createPrismaMock() {
+  // Generated lazily so production startup never hashes a demo password
+  const demoPasswordHash = bcrypt.hashSync("password123", 10);
+
   const handler: ProxyHandler<object> = {
     get(_target, prop: string) {
       if (prop === "$queryRaw") {
@@ -37,7 +38,7 @@ function createPrismaMock() {
                   return {
                     id: "demo-admin",
                     email: "admin@uprise.com",
-                    passwordHash: DEMO_PASSWORD_HASH,
+                    passwordHash: demoPasswordHash,
                     isActive: true,
                     role: { id: "1", name: "ADMIN" }
                   };
@@ -128,10 +129,10 @@ export async function ensureSuperAdminConfigured(): Promise<void> {
             isActive: true
           }
         });
-        console.log(`[INFO] Initial SUPER_ADMIN account created successfully: ${saEmail}`);
+        logger.info({ email: saEmail }, "Initial SUPER_ADMIN account created successfully");
       }
     }
   } catch (error) {
-    console.error("[ERROR] Failed to ensure Super Admin configuration:", error);
+    logger.error({ error }, "Failed to ensure Super Admin configuration");
   }
 }

@@ -7,6 +7,25 @@ const options: pino.LoggerOptions = {
   level: isProduction ? "info" : "debug",
   base: {
     env: config.nodeEnv
+  },
+  redact: {
+    paths: [
+      "req.headers.authorization",
+      "req.headers.cookie",
+      "req.headers['x-csrf-token']",
+      "res.headers['set-cookie']",
+      "password",
+      "passwordHash",
+      "*.password",
+      "*.passwordHash",
+      "*.token",
+      "*.accessToken",
+      "*.refreshToken",
+      "*.apiSecret",
+      "*.apiKey",
+      "*.secret"
+    ],
+    censor: "[REDACTED]"
   }
 };
 
