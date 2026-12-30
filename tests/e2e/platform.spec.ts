@@ -1,6 +1,7 @@
 import { test, expect } from "@playwright/test";
 
 const API_URL = process.env.E2E_API_URL ?? "http://localhost:4000";
+const ADMIN_PATH = process.env.E2E_ADMIN_PATH ?? "/portal-uprise";
 
 // ─── Landing Page ─────────────────────────────────────────────────────────────
 test.describe("Landing Page", () => {
@@ -57,14 +58,13 @@ test.describe("Contact Form", () => {
 
 // ─── Admin Login ──────────────────────────────────────────────────────────────
 test.describe("Admin Authentication", () => {
-  test("should redirect unauthenticated users from /admin to login", async ({ page }) => {
-    await page.goto("/admin");
-    // Expect either a redirect to /admin/login or the login form is present
-    await expect(page).toHaveURL(/admin|login/i);
+  test("should redirect unauthenticated users from admin portal to login", async ({ page }) => {
+    await page.goto(ADMIN_PATH);
+    await expect(page).toHaveURL(/login/i);
   });
 
-  test("should show login form on /admin/login", async ({ page }) => {
-    await page.goto("/admin/login");
+  test("should show login form on admin login route", async ({ page }) => {
+    await page.goto(`${ADMIN_PATH}/login`);
     const emailInput = page.locator("input[type='email'], input[name='email']").first();
     const passwordInput = page.locator("input[type='password']").first();
     await expect(emailInput).toBeVisible();
@@ -72,7 +72,7 @@ test.describe("Admin Authentication", () => {
   });
 
   test("should reject invalid credentials", async ({ page }) => {
-    await page.goto("/admin/login");
+    await page.goto(`${ADMIN_PATH}/login`);
     await page.fill("input[type='email'], input[name='email']", "invalid@test.com");
     await page.fill("input[type='password']", "wrongpassword");
     await page

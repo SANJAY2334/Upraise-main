@@ -1,10 +1,21 @@
 import { motion } from "framer-motion";
 import { Lock, Mail } from "lucide-react";
+import { useEffect } from "react";
 import { useAdminLogin } from "../features/auth/hooks/useAdminLogin";
 import { Button, Input, Form, FormField, FormLabel, FormMessage } from "../shared/components";
 
 export default function AdminLoginPage() {
   const { loading, errors, submitError, handleLogin } = useAdminLogin();
+
+  useEffect(() => {
+    const meta = document.createElement("meta");
+    meta.name = "robots";
+    meta.content = "noindex, nofollow";
+    document.head.appendChild(meta);
+    return () => {
+      document.head.removeChild(meta);
+    };
+  }, []);
 
   return (
     <main id="main-content" className="grid min-h-screen place-items-center bg-obsidian px-4">

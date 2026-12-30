@@ -1,6 +1,6 @@
 import { BarChart3, Briefcase, Image as ImageIcon, Layers, Lock, MessageSquare, Users } from "lucide-react";
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Navigate, useNavigate } from "react-router-dom";
 import {
   AdminLayout,
   DashboardPanel,
@@ -14,6 +14,7 @@ import {
   SuperAdminPanel
 } from "../features/admin";
 import { useToast, ErrorBoundary } from "../shared/components";
+import { ADMIN_ROUTES } from "../shared/constants";
 import { useAuth } from "../shared/providers";
 import { applySeo } from "../shared/utils";
 
@@ -38,18 +39,24 @@ export default function AdminPage() {
     applySeo({
       title: "UPRISE Admin | CMS, CRM & SEO Dashboard",
       description: "UPRISE admin dashboard",
-      path: "/admin"
+      path: ADMIN_ROUTES.base
     });
+    const meta = document.createElement("meta");
+    meta.name = "robots";
+    meta.content = "noindex, nofollow";
+    document.head.appendChild(meta);
+    return () => {
+      document.head.removeChild(meta);
+    };
   }, []);
 
   if (state.status === "unauthenticated") {
-    navigate("/admin/login");
-    return null;
+    return <Navigate to={ADMIN_ROUTES.login} replace />;
   }
 
   const handleLogout = () => {
     logout();
-    navigate("/admin/login");
+    navigate(ADMIN_ROUTES.login);
     toast("success", "Signed out successfully.");
   };
 

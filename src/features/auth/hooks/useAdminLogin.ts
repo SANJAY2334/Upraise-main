@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { z } from "zod";
+import { ADMIN_ROUTES } from "../../../shared/constants";
 import { useAuth } from "../../../shared/providers";
 
 const loginSchema = z.object({
@@ -42,9 +43,9 @@ export function useAdminLogin() {
     try {
       const res = await login(email, password);
       if (res?.requirePasswordChange) {
-        navigate("/admin/change-password");
+        navigate(ADMIN_ROUTES.changePassword);
       } else {
-        navigate("/admin");
+        navigate(ADMIN_ROUTES.base);
       }
     } catch (err) {
       setSubmitError(err instanceof Error ? err.message : "Authentication failed.");

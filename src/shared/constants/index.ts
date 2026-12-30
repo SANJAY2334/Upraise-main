@@ -11,3 +11,4 @@ export {
   navItems,
   seoDefaults
 } from "./content";
+export { ADMIN_ROUTES, isAdminPath } from "./routes";

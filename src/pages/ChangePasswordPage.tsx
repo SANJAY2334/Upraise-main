@@ -1,9 +1,10 @@
 import { motion } from "framer-motion";
 import { Lock } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { z } from "zod";
 import { Button, Input, Form, FormField, FormLabel, FormMessage, useToast } from "../shared/components";
+import { ADMIN_ROUTES } from "../shared/constants";
 import { useAuth } from "../shared/providers";
 
 const changePasswordSchema = z.object({
@@ -18,6 +19,16 @@ export default function ChangePasswordPage() {
   const [loading, setLoading] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitError, setSubmitError] = useState("");
+
+  useEffect(() => {
+    const meta = document.createElement("meta");
+    meta.name = "robots";
+    meta.content = "noindex, nofollow";
+    document.head.appendChild(meta);
+    return () => {
+      document.head.removeChild(meta);
+    };
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -44,7 +55,7 @@ export default function ChangePasswordPage() {
     try {
       await changePassword(currentPassword, newPassword);
       toast("success", "Password changed successfully. Please log in with your new password.");
-      navigate("/admin/login");
+      navigate(ADMIN_ROUTES.login);
     } catch (err) {
       setSubmitError(err instanceof Error ? err.message : "Failed to change password.");
     } finally {

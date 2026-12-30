@@ -3,6 +3,7 @@ import { lazy, Suspense, useEffect } from "react";
 import { Route, Routes, Navigate, useLocation } from "react-router-dom";
 import HomePage from "./pages/HomePage";
 import { Loader, Header, Footer, CookieConsent, ToastProvider, ErrorBoundary } from "./shared/components";
+import { ADMIN_ROUTES, isAdminPath } from "./shared/constants";
 import { AuthProvider, useAuth, OfflineProvider } from "./shared/providers";
 
 // Route-level code splitting using React.lazy for non-landing pages
@@ -35,9 +36,63 @@ function RequireAuth({ children }: { children: React.ReactElement }) {
     );
   }
   if (state.status === "unauthenticated") {
-    return <Navigate to="/admin/login" replace />;
+    return <Navigate to={ADMIN_ROUTES.login} replace />;
   }
   return children;
+}
+
+function AppShell() {
+  const { pathname } = useLocation();
+  const isAdmin = isAdminPath(pathname);
+
+  return (
+    <>
+      <ScrollToTop />
+      {/* Skip-to-content link for WCAG AA compliance */}
+      <a href="#main-content" className="skip-link">
+        Skip to main content
+      </a>
+
+      {!isAdmin && <Loader />}
+      {!isAdmin && <Header />}
+
+      <AnimatePresence mode="wait">
+        <Suspense
+          fallback={
+            <div className="grid min-h-[60vh] place-items-center bg-obsidian" role="status" aria-label="Loading page">
+              <div className="h-8 w-8 animate-spin rounded-full border-2 border-gold border-t-transparent" />
+            </div>
+          }
+        >
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/services" element={<ServicesPage />} />
+            <Route path="/work" element={<WorkPage />} />
+            <Route path="/founder" element={<FounderPage />} />
+            <Route path="/insights" element={<InsightsPage />} />
+            <Route path="/contact" element={<ContactPage />} />
+            <Route path={ADMIN_ROUTES.login} element={<AdminLoginPage />} />
+            <Route path={ADMIN_ROUTES.changePassword} element={<ChangePasswordPage />} />
+            <Route
+              path={ADMIN_ROUTES.base}
+              element={
+                <RequireAuth>
+                  <AdminPage />
+                </RequireAuth>
+              }
+            />
+            <Route path="/privacy" element={<PolicyPage type="privacy" />} />
+            <Route path="/cookie-policy" element={<PolicyPage type="cookies" />} />
+            <Route path="/terms" element={<PolicyPage type="terms" />} />
+            <Route path="*" element={<NotFoundPage />} />
+          </Routes>
+        </Suspense>
+      </AnimatePresence>
+
+      {!isAdmin && <Footer />}
+      {!isAdmin && <CookieConsent />}
+    </>
+  );
 }
 
 export default function App() {
@@ -46,54 +101,7 @@ export default function App() {
       <AuthProvider>
         <OfflineProvider>
           <ToastProvider>
-            <ScrollToTop />
-            {/* Skip-to-content link for WCAG AA compliance */}
-            <a href="#main-content" className="skip-link">
-              Skip to main content
-            </a>
-
-            <Loader />
-            <Header />
-
-            <AnimatePresence mode="wait">
-              <Suspense
-                fallback={
-                  <div
-                    className="grid min-h-[60vh] place-items-center bg-obsidian"
-                    role="status"
-                    aria-label="Loading page"
-                  >
-                    <div className="h-8 w-8 animate-spin rounded-full border-2 border-gold border-t-transparent" />
-                  </div>
-                }
-              >
-                <Routes>
-                  <Route path="/" element={<HomePage />} />
-                  <Route path="/services" element={<ServicesPage />} />
-                  <Route path="/work" element={<WorkPage />} />
-                  <Route path="/founder" element={<FounderPage />} />
-                  <Route path="/insights" element={<InsightsPage />} />
-                  <Route path="/contact" element={<ContactPage />} />
-                  <Route path="/admin/login" element={<AdminLoginPage />} />
-                  <Route path="/admin/change-password" element={<ChangePasswordPage />} />
-                  <Route
-                    path="/admin"
-                    element={
-                      <RequireAuth>
-                        <AdminPage />
-                      </RequireAuth>
-                    }
-                  />
-                  <Route path="/privacy" element={<PolicyPage type="privacy" />} />
-                  <Route path="/cookie-policy" element={<PolicyPage type="cookies" />} />
-                  <Route path="/terms" element={<PolicyPage type="terms" />} />
-                  <Route path="*" element={<NotFoundPage />} />
-                </Routes>
-              </Suspense>
-            </AnimatePresence>
-
-            <Footer />
-            <CookieConsent />
+            <AppShell />
           </ToastProvider>
         </OfflineProvider>
       </AuthProvider>
