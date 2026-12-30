@@ -94,6 +94,21 @@ async function adminPatch<T>(path: string, body: unknown): Promise<T> {
   return json.data;
 }
 
+async function adminPut<T>(path: string, body: unknown): Promise<T> {
+  const csrfToken = await getCsrfToken();
+  const res = await authFetch(path, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json", "x-csrf-token": csrfToken },
+    body: JSON.stringify(body)
+  });
+  if (!res.ok) {
+    const b = await res.json().catch(() => ({ message: "Request failed." }));
+    throw new Error(b.message ?? "Request failed.");
+  }
+  const json = (await res.json()) as { success: boolean; data: T };
+  return json.data;
+}
+
 async function adminDelete(path: string): Promise<void> {
   const csrfToken = await getCsrfToken();
   const res = await authFetch(path, {
@@ -277,6 +292,56 @@ export const api = {
   updateProject: (id: string, data: Partial<Omit<ApiProject, "id" | "createdAt">>) =>
     adminPatch<ApiProject>(`/api/admin/projects/${id}`, data),
   deleteProject: (id: string) => adminDelete(`/api/admin/projects/${id}`),
+
+  caseStudies: (params?: { page?: number; search?: string | undefined }) => {
+    const q = new URLSearchParams();
+    if (params?.page) q.set("page", String(params.page));
+    if (params?.search) q.set("search", params.search);
+    return adminGet<PaginatedResponse<ApiCaseStudy>>(`/api/admin/case-studies?${q}`);
+  },
+  createCaseStudy: (data: Omit<ApiCaseStudy, "id">) => adminPost<ApiCaseStudy>("/api/admin/case-studies", data),
+  updateCaseStudy: (id: string, data: Partial<Omit<ApiCaseStudy, "id">>) =>
+    adminPatch<ApiCaseStudy>(`/api/admin/case-studies/${id}`, data),
+  deleteCaseStudy: (id: string) => adminDelete(`/api/admin/case-studies/${id}`),
+
+  clients: (params?: { page?: number; search?: string | undefined }) => {
+    const q = new URLSearchParams();
+    if (params?.page) q.set("page", String(params.page));
+    if (params?.search) q.set("search", params.search);
+    return adminGet<PaginatedResponse<ApiClient>>(`/api/admin/clients?${q}`);
+  },
+  createClient: (data: Omit<ApiClient, "id">) => adminPost<ApiClient>("/api/admin/clients", data),
+  updateClient: (id: string, data: Partial<Omit<ApiClient, "id">>) =>
+    adminPatch<ApiClient>(`/api/admin/clients/${id}`, data),
+  deleteClient: (id: string) => adminDelete(`/api/admin/clients/${id}`),
+
+  testimonials: (params?: { page?: number; search?: string | undefined }) => {
+    const q = new URLSearchParams();
+    if (params?.page) q.set("page", String(params.page));
+    if (params?.search) q.set("search", params.search);
+    return adminGet<PaginatedResponse<ApiTestimonial>>(`/api/admin/testimonials?${q}`);
+  },
+  createTestimonial: (data: Omit<ApiTestimonial, "id">) => adminPost<ApiTestimonial>("/api/admin/testimonials", data),
+  updateTestimonial: (id: string, data: Partial<Omit<ApiTestimonial, "id">>) =>
+    adminPatch<ApiTestimonial>(`/api/admin/testimonials/${id}`, data),
+  deleteTestimonial: (id: string) => adminDelete(`/api/admin/testimonials/${id}`),
+
+  blogs: (params?: { page?: number; search?: string | undefined }) => {
+    const q = new URLSearchParams();
+    if (params?.page) q.set("page", String(params.page));
+    if (params?.search) q.set("search", params.search);
+    return adminGet<PaginatedResponse<ApiBlog>>(`/api/admin/blogs?${q}`);
+  },
+  createBlog: (data: Omit<ApiBlog, "id" | "publishedAt" | "category" | "tags"> & { categoryName: string }) =>
+    adminPost<ApiBlog>("/api/admin/blogs", data),
+  updateBlog: (
+    id: string,
+    data: Partial<Omit<ApiBlog, "id" | "publishedAt" | "category" | "tags"> & { categoryName: string }>
+  ) => adminPatch<ApiBlog>(`/api/admin/blogs/${id}`, data),
+  deleteBlog: (id: string) => adminDelete(`/api/admin/blogs/${id}`),
+
+  founder: () => adminGet<ApiFounder | null>("/api/admin/founder"),
+  saveFounder: (data: Omit<ApiFounder, "id" | "portraitMedia">) => adminPut<ApiFounder>("/api/admin/founder", data),
 
   media: (params?: { page?: number }) => {
     const q = new URLSearchParams();

@@ -12,8 +12,8 @@ type Props = {
 
 export default function AdminLayout({ activeModule, setActiveModule, adminModules, email, onLogout, children }: Props) {
   return (
-    <main id="main-content" className="min-h-screen bg-[#080808] pt-20">
-      <section className="grid min-h-[calc(100vh-80px)] lg:grid-cols-[280px_1fr]">
+    <main id="main-content" className="min-h-screen bg-obsidian">
+      <section className="grid min-h-screen lg:grid-cols-[280px_1fr]">
         <AdminSidebar
           activeModule={activeModule}
           setActiveModule={setActiveModule}

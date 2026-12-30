@@ -1,4 +1,17 @@
-import { BarChart3, Briefcase, Image as ImageIcon, Layers, Lock, MessageSquare, Users } from "lucide-react";
+import {
+  BarChart3,
+  BookOpen,
+  Briefcase,
+  Building2,
+  FileText,
+  Image as ImageIcon,
+  Layers,
+  Lock,
+  MessageSquare,
+  Quote,
+  UserCheck,
+  Users
+} from "lucide-react";
 import { useEffect, useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
 import {
@@ -8,6 +21,11 @@ import {
   MessagesPanel,
   ServicesPanel,
   ProjectsPanel,
+  CaseStudiesPanel,
+  ClientsPanel,
+  TestimonialsPanel,
+  BlogsPanel,
+  FounderPanel,
   MediaPanel,
   AnalyticsPanel,
   AuditLogsPanel,
@@ -24,6 +42,11 @@ const adminModules = [
   { key: "Contact Messages", icon: MessageSquare },
   { key: "Services CMS", icon: Briefcase },
   { key: "Portfolio", icon: Layers },
+  { key: "Case Studies", icon: BookOpen },
+  { key: "Clients", icon: Building2 },
+  { key: "Testimonials", icon: Quote },
+  { key: "Insights CMS", icon: FileText },
+  { key: "Founder Profile", icon: UserCheck },
   { key: "Media Library", icon: ImageIcon },
   { key: "Analytics", icon: BarChart3 },
   { key: "Audit Logs", icon: Lock }
@@ -71,8 +94,8 @@ export default function AdminPage() {
       activeModule={activeModule}
       setActiveModule={setActiveModule}
       adminModules={modules}
-      email={state.status === "authenticated" ? state.user.email : undefined}
       onLogout={handleLogout}
+      email={state.status === "authenticated" ? state.user.email : undefined}
     >
       <ErrorBoundary>
         {activeModule === "Dashboard" && <DashboardPanel />}
@@ -80,10 +103,15 @@ export default function AdminPage() {
         {activeModule === "Contact Messages" && <MessagesPanel />}
         {activeModule === "Services CMS" && <ServicesPanel />}
         {activeModule === "Portfolio" && <ProjectsPanel />}
+        {activeModule === "Case Studies" && <CaseStudiesPanel />}
+        {activeModule === "Clients" && <ClientsPanel />}
+        {activeModule === "Testimonials" && <TestimonialsPanel />}
+        {activeModule === "Insights CMS" && <BlogsPanel />}
+        {activeModule === "Founder Profile" && <FounderPanel />}
         {activeModule === "Media Library" && <MediaPanel />}
         {activeModule === "Analytics" && <AnalyticsPanel />}
         {activeModule === "Audit Logs" && <AuditLogsPanel />}
-        {activeModule === "Super Admin Portal" && <SuperAdminPanel />}
+        {activeModule === "Super Admin Portal" && isSuperAdmin && <SuperAdminPanel />}
       </ErrorBoundary>
     </AdminLayout>
   );
