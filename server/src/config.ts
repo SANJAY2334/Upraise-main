@@ -5,10 +5,7 @@ dotenv.config();
 
 const envSchema = z.object({
   NODE_ENV: z.enum(["development", "production", "test"]).default("development"),
-  PORT: z
-    .string()
-    .transform((v) => Number(v))
-    .default("4000"),
+  PORT: z.coerce.number().int().positive().default(4000),
   CLIENT_URL: z
     .string()
     .transform((v) => {
@@ -47,7 +44,7 @@ const result = envSchema.safeParse(process.env);
 if (!result.success) {
   // Using stderr directly because logger.ts imports config.ts
   console.error("❌ CRITICAL ENVIRONMENT CONFIGURATION ERROR:");
-  console.error(JSON.stringify(result.error.format(), null, 2));
+  console.error(JSON.stringify(z.treeifyError(result.error), null, 2));
   process.exit(1);
 }
 

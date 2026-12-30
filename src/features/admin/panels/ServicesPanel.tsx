@@ -37,7 +37,7 @@ const serviceSchema = z.object({
   title: z.string().min(1, "Title is required."),
   slug: z.string().min(1, "Slug is required."),
   description: z.string().min(10, "Description must be at least 10 characters."),
-  sortOrder: z.number({ invalid_type_error: "Must be a number." }).int().nonnegative("Must be non-negative.")
+  sortOrder: z.number({ error: "Must be a number." }).int().nonnegative("Must be non-negative.")
 });
 
 export default function ServicesPanel() {
