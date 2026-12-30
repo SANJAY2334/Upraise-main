@@ -16,7 +16,7 @@ export default function Pagination({ page, total, limit, onPage }: Props) {
         id="pagination-prev"
         disabled={page <= 1}
         onClick={() => onPage(page - 1)}
-        className="focus-ring rounded-sm border border-white/10 p-2 text-muted transition hover:text-white disabled:opacity-30"
+        className="focus-ring rounded-sm border border-border p-2 text-muted transition hover:text-ink disabled:opacity-30"
       >
         <ChevronLeft size={16} />
       </button>
@@ -27,7 +27,7 @@ export default function Pagination({ page, total, limit, onPage }: Props) {
         id="pagination-next"
         disabled={page >= pages}
         onClick={() => onPage(page + 1)}
-        className="focus-ring rounded-sm border border-white/10 p-2 text-muted transition hover:text-white disabled:opacity-30"
+        className="focus-ring rounded-sm border border-border p-2 text-muted transition hover:text-ink disabled:opacity-30"
       >
         <ChevronRight size={16} />
       </button>

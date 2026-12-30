@@ -70,7 +70,7 @@ export default function ChangePasswordPage() {
           className="premium-border bg-surface/80 p-8 shadow-gold backdrop-blur-md"
           noValidate
         >
-          <h1 className="mb-2 font-display text-2xl font-semibold text-white">Change Password</h1>
+          <h1 className="mb-2 font-display text-2xl font-semibold text-ink">Change Password</h1>
           <p className="mb-6 text-xs text-muted">
             You are logging in with a temporary password. You must update your password to proceed.
           </p>

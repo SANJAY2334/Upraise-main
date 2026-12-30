@@ -44,9 +44,8 @@ export default function CookieConsent() {
 
   return (
     <div
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="cookie-title"
+      role="region"
+      aria-label="Cookie preferences"
       className="fixed inset-x-4 bottom-4 z-50 mx-auto max-w-3xl rounded-sm border border-gold/30 bg-surface/95 p-5 shadow-gold backdrop-blur-xl"
     >
       <div className="flex items-start justify-between gap-4">
@@ -71,11 +70,11 @@ export default function CookieConsent() {
 
       {customize && (
         <div className="mt-5 grid gap-3">
-          <div className="flex items-center justify-between rounded-sm border border-border p-3 text-sm bg-black/25">
+          <div className="flex items-center justify-between rounded-sm border border-border bg-input-bg p-3 text-sm">
             <span className="text-ink">Essential</span>
             <Checkbox checked disabled label="" aria-label="Essential cookies, always enabled" />
           </div>
-          <div className="flex items-center justify-between rounded-sm border border-border p-3 text-sm bg-black/25">
+          <div className="flex items-center justify-between rounded-sm border border-border bg-input-bg p-3 text-sm">
             <span className="text-ink">Analytics</span>
             <Checkbox
               checked={prefs.analytics}
@@ -84,7 +83,7 @@ export default function CookieConsent() {
               onChange={(event) => setPrefs({ ...prefs, analytics: event.target.checked })}
             />
           </div>
-          <div className="flex items-center justify-between rounded-sm border border-border p-3 text-sm bg-black/25">
+          <div className="flex items-center justify-between rounded-sm border border-border bg-input-bg p-3 text-sm">
             <span className="text-ink">Marketing</span>
             <Checkbox
               checked={prefs.marketing}

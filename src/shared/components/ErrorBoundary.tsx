@@ -32,7 +32,7 @@ export default class ErrorBoundary extends Component<Props, State> {
       return (
         <div className="grid min-h-screen place-items-center bg-obsidian px-4 py-16 text-center">
           <div className="max-w-md rounded-sm border border-border bg-surface p-8 shadow-gold">
-            <h2 className="font-display text-2xl font-semibold text-white">Something went wrong</h2>
+            <h2 className="font-display text-2xl font-semibold text-ink">Something went wrong</h2>
             <p className="mt-4 text-sm text-muted">
               {this.state.error?.message || "An unexpected application error occurred."}
             </p>

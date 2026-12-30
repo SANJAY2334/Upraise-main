@@ -24,7 +24,7 @@ export default function AdminLoginPage() {
           className="premium-border bg-surface/80 p-8 shadow-gold backdrop-blur-md"
           noValidate
         >
-          <p className="mb-6 font-display text-2xl font-semibold text-white">Sign In</p>
+          <p className="mb-6 font-display text-2xl font-semibold text-ink">Sign In</p>
 
           <div className="grid gap-4">
             <FormField name="email" error={errors.email}>

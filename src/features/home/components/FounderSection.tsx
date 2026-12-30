@@ -39,8 +39,8 @@ export default function FounderSection({ content, contentLoading, founderTimelin
               Executive counsel with campaign-floor fluency.
             </h2>
             <p className="mt-6 text-base leading-8 text-muted">
-              The UPRISE founder profile is designed as the company&apos;s strongest credibility asset: part biography,
-              part leadership philosophy, part record of measurable client impact.
+              Built on hands-on campaign leadership and executive advisory, UPRISE pairs strategic clarity with
+              measurable outcomes for founders and growth-stage leadership teams.
             </p>
             <div className="mt-7 grid gap-4">
               {founderHighlights.map((item) => (
@@ -54,7 +54,7 @@ export default function FounderSection({ content, contentLoading, founderTimelin
 
           <Card className="p-5 sm:p-7 bg-surface">
             <div className="grid gap-5 sm:grid-cols-[180px_1fr]">
-              <div className="aspect-[4/5] overflow-hidden bg-black/40">
+              <div className="aspect-[4/5] overflow-hidden bg-surface-hover">
                 {content?.founder?.portraitMedia ? (
                   <img
                     src={content.founder.portraitMedia.url}
@@ -77,10 +77,10 @@ export default function FounderSection({ content, contentLoading, founderTimelin
               </div>
               <div>
                 <p className="text-xs uppercase tracking-[0.2em] text-gold">Founder Profile</p>
-                <h2 className="mt-2 font-display text-4xl font-semibold text-ink">Ravi Ganeshan</h2>
-                <h3 className="mt-3 font-display text-xl font-semibold text-ink/80">
+                <h3 className="mt-2 font-display text-4xl font-semibold text-ink">Ravi Ganeshan</h3>
+                <p className="mt-3 font-display text-xl font-semibold text-ink/80">
                   {content?.founder?.title ?? "Founder, Brand Advisor & Strategic Media Architect"}
-                </h3>
+                </p>
                 <p className="mt-4 text-sm leading-7 text-muted">
                   {content?.founder?.biography ??
                     "Achievements include multi-city campaign leadership, premium launch media rooms, founder narrative systems, and advisory retainers for growth-stage leadership teams."}

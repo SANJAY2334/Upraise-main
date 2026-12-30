@@ -12,10 +12,10 @@
   --input-bg: rgba(0, 0, 0, 0.03);
   --text-primary: #121212;
   --text-muted: #5e5e6e;
-  --gold: #d4af37;
-  --gold-bright: #e5c158;
-  --gold-deep: #8f6e18;
-  --focus-ring: #d4af37;
+  --gold: #8f6e18;
+  --gold-bright: #a6821f;
+  --gold-deep: #735711;
+  --focus-ring: #8f6e18;
   --shadow: 0 10px 40px rgba(0, 0, 0, 0.04);
 }
 

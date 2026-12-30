@@ -8,7 +8,7 @@ export default function Badge({ children, variant = "gray" }: Props) {
     gold: "border-gold/30 bg-gold/10 text-gold",
     green: "border-emerald-500/30 bg-emerald-500/10 text-emerald-400",
     red: "border-rose-500/30 bg-rose-500/10 text-rose-400",
-    gray: "border-white/10 bg-white/5 text-muted",
+    gray: "border-border bg-surface-hover text-muted",
     blue: "border-sky-500/30 bg-sky-500/10 text-sky-400"
   };
 

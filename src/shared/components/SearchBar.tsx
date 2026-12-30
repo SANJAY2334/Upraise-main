@@ -16,7 +16,7 @@ export default function SearchBar({ value, onChange, onSearch }: Props) {
         onKeyDown={(e) => {
           if (e.key === "Enter") onSearch(value);
         }}
-        className="focus-ring w-full rounded-sm border border-white/10 bg-surface py-2 pl-9 pr-4 text-sm text-white placeholder:text-muted"
+        className="focus-ring w-full rounded-sm border border-border bg-surface py-2 pl-9 pr-4 text-sm text-ink placeholder:text-muted"
         placeholder="Search…"
       />
       {value && (

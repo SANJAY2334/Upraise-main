@@ -22,7 +22,7 @@ export default function PolicyPage({ type }: { type: PolicyType }) {
         <Link to="/" className="focus-ring text-sm font-semibold text-gold">
           Back to UPRISE
         </Link>
-        <h1 className="mt-6 font-display text-5xl font-semibold text-white">{content.title}</h1>
+        <h1 className="mt-6 font-display text-5xl font-semibold text-ink">{content.title}</h1>
         <p className="mt-3 text-sm text-muted">{content.updated}</p>
         <div className="mt-10 grid gap-5">
           {content.sections.map((section) => (
