@@ -128,13 +128,23 @@ export const founderTimeline = [
 ];
 
 export const founderHighlights = [
-  "Founder-first counsel for ambitious businesses entering visible markets.",
-  "Operational fluency across media rooms, event floors, boardrooms, and creator ecosystems.",
-  "Leadership philosophy grounded in clarity, credibility, restraint, and measurable impact.",
+  "33 years of leadership in strategic sales and media marketing.",
+  "Formerly with The Times of India.",
+  "Based in Pune — operational fluency across media rooms, event floors, boardrooms, and creator ecosystems.",
   "Industries served: luxury, hospitality, education, real estate, public initiatives, entertainment, SaaS, and retail."
 ];
 
 export const caseStudies: CaseStudy[] = [
+  {
+    title: "Amanora Abracadabra — Magic · Mysteries · Marvel",
+    category: "Event Media & Campaign Promotion",
+    client: "Amanora Park Town · Amanora, The Fern (Pune)",
+    result: "2-day live flagship event · 26th & 27th Dec 2026",
+    narrative:
+      "A two-day flagship live magic and mentalism showcase at Amanora, The Fern in Pune (4:00 PM – 10:00 PM), featuring India's Got Talent finalist B.S. Reddy, acclaimed mentalist Akshay Laxman, and kids' magic expert Zenia. Produced in collaboration with Skymark with ticketing across BookMyShow and District by Zomato.",
+    metrics: ["BookMyShow & District ticketing", "B.S. Reddy · Akshay Laxman · Zenia", "Event partner: Skymark"],
+    image: "/amanora-abracadabra.jpg"
+  },
   {
     title: "Executive Repositioning Sprint",
     category: "Brand Advisory",
@@ -168,14 +178,14 @@ export const caseStudies: CaseStudy[] = [
 ];
 
 export const clients = [
+  "Amanora Park Town",
+  "Skymark",
+  "The Fern",
   "Aurum Hospitality",
   "Northstar Ventures",
   "Prism Events",
   "CivicReach",
-  "Monarch Retail",
-  "Vantage Studios",
-  "Elevate Education",
-  "Axis Venues"
+  "Monarch Retail"
 ];
 
 export const testimonials = [

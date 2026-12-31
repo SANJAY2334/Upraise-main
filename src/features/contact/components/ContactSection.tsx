@@ -1,4 +1,4 @@
-import { Send } from "lucide-react";
+import { Mail, MapPin, Phone, Send } from "lucide-react";
 import {
   Button,
   Input,
@@ -44,17 +44,40 @@ export default function ContactSection({ services, mutation }: Props) {
     <section id="contact" className="border-t border-border bg-surface py-24">
       <div className="container-shell grid gap-10 lg:grid-cols-[.85fr_1.15fr]">
         <div>
-          <p className="text-sm font-bold uppercase tracking-[0.22em] text-gold">Contact CTA</p>
+          <p className="text-sm font-bold uppercase tracking-[0.22em] text-gold">Contact</p>
           <h2 className="mt-4 font-display text-4xl font-semibold text-ink sm:text-5xl">
             Build the next visible moment with discipline.
           </h2>
           <p className="mt-6 text-base leading-8 text-muted">
-            Share the mandate. The CRM captures the inquiry, assigns it as a new lead, and routes it into the admin
-            pipeline for follow-up.
+            Share your mandate and our team will respond directly to discuss strategy, timelines, and execution.
           </p>
+
+          <div className="mt-8 grid gap-4 border-t border-border pt-7 text-sm text-muted">
+            <a className="flex items-center gap-3 hover:text-ink" href="mailto:raviganeshan0103@gmail.com">
+              <Mail size={17} className="shrink-0 text-gold" aria-hidden="true" />
+              raviganeshan0103@gmail.com
+            </a>
+            <a className="flex items-center gap-3 hover:text-ink" href="tel:+919049006990">
+              <Phone size={17} className="shrink-0 text-gold" aria-hidden="true" />
+              +91 90490 06990
+            </a>
+            <a
+              className="flex items-center gap-3 hover:text-ink"
+              href="https://wa.me/919049006990"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <Send size={17} className="shrink-0 text-gold" aria-hidden="true" />
+              WhatsApp: +91 90490 06990
+            </a>
+            <div className="flex items-start gap-3">
+              <MapPin size={17} className="mt-0.5 shrink-0 text-gold" aria-hidden="true" />
+              <span>503 A, 5th Floor, 93 Avenue Mall, Kalubai Chowk, Pune - 411013</span>
+            </div>
+          </div>
         </div>
 
-        <Form onSubmit={handleContactSubmit} className="premium-border grid gap-4 bg-black/25 p-6 sm:p-8" noValidate>
+        <Form onSubmit={handleContactSubmit} className="premium-border grid gap-4 bg-input-bg p-6 sm:p-8" noValidate>
           <div className="grid gap-4 md:grid-cols-2">
             <FormField name="name" error={errors.name}>
               <FormLabel required>Name</FormLabel>

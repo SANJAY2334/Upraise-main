@@ -107,12 +107,12 @@ export default function PortfolioSection({ clientNames, caseStudiesData, testimo
                   key={study.title}
                   className="premium-border grid overflow-hidden bg-surface lg:grid-cols-[.85fr_1.15fr]"
                 >
-                  <div className="min-h-72 overflow-hidden bg-black/40">
+                  <div className="min-h-72 overflow-hidden bg-surface-hover">
                     {study.image ? (
                       <img
                         src={study.image}
                         alt={study.title}
-                        className="h-full w-full object-cover transition duration-700 hover:scale-105"
+                        className="h-full w-full object-cover object-top transition duration-700 hover:scale-105"
                       />
                     ) : (
                       <div className="grid h-full place-items-center text-muted">
@@ -128,7 +128,7 @@ export default function PortfolioSection({ clientNames, caseStudiesData, testimo
                     {study.results && study.results.length > 0 && (
                       <div className="mt-6 grid gap-3 sm:grid-cols-3">
                         {study.results.slice(0, 3).map((metric) => (
-                          <div key={metric} className="border border-border bg-black/25 p-3 text-sm text-ink">
+                          <div key={metric} className="border border-border bg-input-bg p-3 text-sm text-ink">
                             {metric}
                           </div>
                         ))}

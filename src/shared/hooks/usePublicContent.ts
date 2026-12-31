@@ -34,13 +34,15 @@ export function usePublicContent() {
     ? content.services.map((s: ApiService) => ({ ...s, summary: s.description }))
     : staticServices;
 
-  const caseStudiesData: Partial<ApiCaseStudy>[] = content?.caseStudies?.length
+  const caseStudiesData: Array<Partial<ApiCaseStudy> & { image?: string }> = content?.caseStudies?.length
     ? content.caseStudies
     : staticCaseStudies.map((cs) => ({
         title: cs.title,
         category: cs.category,
         clientName: cs.client,
-        results: cs.metrics
+        challenge: cs.narrative,
+        results: cs.metrics,
+        image: cs.image
       }));
 
   const testimonialData: Partial<ApiTestimonial>[] = content?.testimonials?.length

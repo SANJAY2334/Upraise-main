@@ -79,11 +79,11 @@ export default function FounderSection({ content, contentLoading, founderTimelin
                 <p className="text-xs uppercase tracking-[0.2em] text-gold">Founder Profile</p>
                 <h3 className="mt-2 font-display text-4xl font-semibold text-ink">Ravi Ganeshan</h3>
                 <p className="mt-3 font-display text-xl font-semibold text-ink/80">
-                  {content?.founder?.title ?? "Founder, Brand Advisor & Strategic Media Architect"}
+                  {content?.founder?.title ?? "Founder & Managing Director"}
                 </p>
                 <p className="mt-4 text-sm leading-7 text-muted">
                   {content?.founder?.biography ??
-                    "Achievements include multi-city campaign leadership, premium launch media rooms, founder narrative systems, and advisory retainers for growth-stage leadership teams."}
+                    "33 years of leadership in strategic sales and media marketing — formerly with The Times of India. Leading UPRISE with a focus on high-impact event media, brand advisory, campaign strategy, and executive consulting out of Pune."}
                 </p>
               </div>
             </div>
